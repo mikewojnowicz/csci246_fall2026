@@ -1,0 +1,375 @@
+\documentclass[10pt]{beamer}
+
+%%%
+% PREAMBLE FOR THIS DOC 
+%%%
+%https://tex.stackexchange.com/questions/68821/is-it-possible-to-create-a-latex-preamble-header
+\usepackage{/Users/miw267/Repos/latex_preamble/beamer_preamble}
+
+
+\usepackage[normalem]{ulem} % for strikeout (\sout)
+
+
+%%%
+% DOCUMENT
+%%%
+
+\begin{document}
+
+
+
+
+
+\title{11/30/2026: Trees and Project Setup}
+\author{CSCI 246: Discrete Structures}
+\date{Textbook reference: Lov\'asz  8.1-8.4, 9.1}
+
+\begin{frame}
+    \titlepage 
+\end{frame}
+
+
+\begin{frame}
+%\small
+%\begin{mygreenbox}[title=Extra Credit Quiz Pickup]
+%Quizzes are in the front of the room, grouped into four bins (A-G, H-L, M-R, S-Z) by last name. The quizzes are upside down with your last name on the back. Come find yours before, during, or after class. Only turn the quiz over if it's yours.
+%\end{mygreenbox} 
+%\vfill 
+%\begin{myredbox}[title=Announcements]
+%
+%\end{myredbox}
+%\vfill 
+\begin{myyellowbox}[title=Today's Agenda]
+\begin{itemize}
+\item ($\approx$ 5 mins) Extra Credit Reading Quiz
+\item ($\approx$ 20 mins) Mini-lecture: Trees
+\item ($\approx$ 20 mins) Project Setup
+\end{itemize}
+
+\end{myyellowbox}
+%\vfill 
+
+\end{frame}
+
+
+\begin{frame}
+
+\begin{myredbox}[title=\text{Extra Credit Reading Quiz (Trees)}]
+The picture below shows five graphs, (a) through (e).  Which are trees? How do you know?
+\begin{center}
+\begin{tikzpicture}
+  \node[inner sep=0, anchor=south west] (img) at (0,0) {\includegraphics[width=.8\textwidth]{images/trees.png}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \foreach \x/\lab in {0.14/a, 0.35/b, 0.455/c, 0.56/d, 0.815/e}
+      \node[anchor=north] at (\x, 0) {(\lab)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{myredbox}
+
+\only<2->{
+\colorbox{green!30}{\textbf{Solution.}} A tree is defined as a graph which is connected and contains no cycle as a subgraph. \only<3->{Hence, all are trees.}
+}
+\end{frame}
+
+
+%\begin{frame}[t]
+%\footnotesize 
+%\colorbox{green!30}{\textbf{Key idea.}} Trees lie in the \qq{sweet spot} between connectedness and acyclicity. \only<2>{\alert{What?}}   \only<3->{If you delete any edge, you get a disconnected graph.} \only<4->{But if you join any two non-adjacent vertices with a new edge, you get a cycle.} 
+%
+%\begin{center}
+%\begin{tikzpicture}
+%  \node[inner sep=0, anchor=south west] (img) at (0,0) {\includegraphics[width=.7\textwidth]{images/trees.png}};
+%  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+%    \foreach \x/\lab in {0.14/a, 0.35/b, 0.455/c, 0.56/d, 0.815/e}
+%      \node[anchor=north] at (\x, 0) {(\lab)};
+%  \end{scope}
+%\end{tikzpicture}
+%\end{center}
+%
+%\onslide<5->{
+%\begin{mygreenbox}[title=\text{Lov\'asz Theorem 8.1.1}]
+%\begin{itemize}
+%\item<5->[(a)] A graph is a tree if and only if it is connected, but deleting any of its edges results in a disconnected graph. \hfill (\alert{minimally connected})
+%\item<6->[(b)] A graph is a tree if and only if it contains no cycles, but adding any new edges creates a cycle. \hfill (\alert{maximally acyclic})
+%\end{itemize}	
+%\end{mygreenbox}
+%}
+%\end{frame}
+
+
+\begin{frame}{Characterizing trees (Lov\'asz Sec 8.1)}
+\small
+\colorbox{green!30}{\textbf{Key idea.}} Trees lie in the \qq{sweet spot} between connectedness and acylicity. \only<2>{\alert{What?}}  \only<3->{Trees are connected and acyclic.  But: If you add \textbf{any} edge, you get a cycle. If you subtract \textbf{any} edge, you get a disconnected graph.} 
+
+\begin{center}
+\begin{tikzpicture}
+  \node[inner sep=0, anchor=south west] (img) at (0,0) {\includegraphics[width=.8\textwidth]{images/trees.png}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \foreach \x/\lab in {0.14/a, 0.35/b, 0.455/c, 0.56/d, 0.815/e}
+      \node[anchor=north] at (\x, 0) {(\lab)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\vfill 
+\only<4->{
+\begin{mygreenbox}[title=\text{Lov\'asz Theorem 8.1.1}]
+\begin{itemize}
+\item<4->[(a)] A graph is a tree if and only if it is connected, but deleting any of its edges results in a disconnected graph. 
+\item<5->[(b)] A graph is a tree if and only if it contains no cycles, but adding any new edges creates a cycle.
+\end{itemize}	
+\end{mygreenbox}
+}
+
+\vfill 
+
+
+\only<4->{So a tree is  \alert{minimally connected}} \only<5->{and  \alert{maximally acyclic}.}
+
+
+
+\end{frame}
+
+
+\begin{frame}{Properties (Lov\'asz Sec 8.1-8.2)}
+	
+\begin{center}
+\begin{tikzpicture}
+  \node[inner sep=0, anchor=south west] (img) at (0,0) {\includegraphics[width=.8\textwidth]{images/trees.png}};
+%  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+%    \foreach \x/\lab in {0.14/a, 0.35/b, 0.455/c, 0.56/d, 0.815/e}
+%      \node[anchor=north] at (\x, 0) {(\lab)};
+%  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+
+\colorbox{green!30}{\textbf{Properties of trees.}}
+\begin{itemize}
+	\item<1-> Every two nodes are connected by a unique path.
+	\item<2-> There are at least two \qq{leaf} nodes (nodes of degree 1).
+	\item<3-> A tree with $n$ nodes has $n-1$ edges.
+\end{itemize} 
+\end{frame}
+
+ 
+
+\begin{frame}[t]{How to store trees (Lov\'asz Sec 8.4)}
+
+\colorbox{yellow!30}{\textbf{Goal.}} Store a labeled tree on nodes $\{0,\dots,n-1\}$ in as few bits as possible.
+
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\centering
+\scalebox{0.7}{
+\begin{tikzpicture}[scale=0.75,
+  vtx/.style={circle, draw, line width=0.8pt, fill=white, inner sep=1pt, minimum size=0.5cm},
+  root/.style={vtx, fill=orange!30},
+  every edge/.style={draw, line width=1pt}]
+  \node[vtx]  (7) at (3.2,2.3) {$7$};
+  \node[vtx]  (8) at (4.8,2.3) {$8$};
+  \node[vtx]  (9) at (4.0,1.5) {$9$};
+  \node[vtx]  (1) at (6.4,1.4) {$1$};
+  \node[root] (0) at (2.6,0.6) {$0$};
+  \node[vtx]  (3) at (1.2,0.6) {$3$};
+  \node[vtx]  (2) at (4.0,0.6) {$2$};
+  \node[vtx]  (6) at (5.4,0.6) {$6$};
+  \node[vtx]  (5) at (6.4,-0.2) {$5$};
+  \node[vtx]  (4) at (4.0,-0.4) {$4$};
+  \path (7) edge (9) (8) edge (9) (9) edge (2) (3) edge (0) (0) edge (2)
+        (2) edge (4) (2) edge (6) (6) edge (1) (6) edge (5);
+\end{tikzpicture}
+}
+\end{column}
+\begin{column}{0.55\textwidth}
+\footnotesize
+\begin{tabular}{@{}l l@{}}
+\toprule
+\textbf{Method} & \textbf{Memory (bits)} \\
+\midrule
+(a) Adjacency matrix & $(n^2-n)/2$ \\
+(b) List of edges & $2n\log_2 n$ \\
+(c) Father code (root $0$) & $(n-1)\log_2 n$ \\
+(d) \textbf{Pr\"ufer code} & $\mathbf{(n-2)\log_2 n}$ \\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+
+\vfill
+\small
+\only<1-2>{%
+\begin{mygreenbox}[title=\text{Extended Pr\"ufer code}]
+Repeatedly delete the \textbf{smallest-labeled leaf} ($\neq 0$); write it on top and its neighbor below.
+\vspace{-.2cm}
+\[
+\begin{array}{ccccccccc}
+1&3&4&5&6&7&8&9&2\\ \hline
+6&0&2&6&2&9&9&2&0
+\end{array}
+\]
+The \textbf{Pr\"ufer code} is the bottom row without the final $0$: \ $(6,0,2,6,2,9,9,2)$.
+\end{mygreenbox}}
+
+
+\only<2>{%
+\colorbox{red!30}{\textbf{Exercise.}} Reconstruct the tree from its Pr\"ufer code. 
+}
+
+\only<3>{%
+\begin{mybluebox}[title=\text{Key lemma (Lemma 8.4.1, Lov\'asz)}]
+The bottom row determines the top row. Each top entry is the \textbf{smallest label} that appears neither earlier in the top row (already deleted) nor in the bottom row at or after that position (still a parent, so not a leaf).
+\end{mybluebox}
+\vspace{.1cm}
+\colorbox{blue!30}{\textbf{Consequence.}} \emph{Every} sequence in $\{0,\dots,n-1\}^{n-2}$ is the Pr\"ufer code of exactly one tree. So there are exactly $n^{n-2}$ labeled trees (Cayley's Theorem).}
+
+\only<4-6>{%
+\begin{myredbox}[title=\text{Application: Generating a random tree}]
+How do we pick a labeled tree on $n$ nodes \textbf{uniformly at random}? \only<5->{Not trivial: there are $n^{n-2}$ of them ($\approx 2.3\times 10^{41}$ for $n=30$), far too many to list.}
+
+\only<6->{\textbf{Pr\"ufer recipe:} draw $n-2$ i.i.d.\ uniform integers from $\{0,\dots,n-1\}$, then decode. Each tree appears with probability exactly $1/n^{n-2}$.}
+\end{myredbox}}
+
+\end{frame}
+
+
+\begin{frame}[t]{Finding the best tree (Lov\'asz Sec 9.1)}
+
+\colorbox{red!30}{\textbf{Question.}} Connect $n$ towns by phone lines, where each possible line has a cost. Which \textbf{spanning tree} is cheapest?
+
+\begin{columns}[T]
+\begin{column}{0.45\textwidth}
+\centering
+\scalebox{0.72}{
+\begin{tikzpicture}[
+  vtx/.style={circle, draw, line width=0.8pt, fill=white, inner sep=1pt, minimum size=0.5cm},
+  w/.style={fill=white, text=black, inner sep=1pt, font=\footnotesize},
+  every edge/.style={draw, line width=0.8pt, gray},
+  tree/.style={draw, line width=2pt, blue}]
+  \node[vtx] (A) at (0,1.2)   {$A$};
+  \node[vtx] (B) at (1.6,2.2) {$B$};
+  \node[vtx] (C) at (1.6,0.2) {$C$};
+  \node[vtx] (D) at (3.2,1.2) {$D$};
+  \node[vtx] (E) at (4.6,0.2) {$E$};
+  \path (A) edge node[w]{3} (C)
+        (B) edge node[w]{5} (D)
+        (C) edge node[w]{7} (E);
+  \path (A) edge[tree] node[w]{1} (B)
+        (B) edge[tree] node[w]{2} (C)
+        (C) edge[tree] node[w]{4} (D)
+        (D) edge[tree] node[w]{6} (E);
+\end{tikzpicture}
+}
+
+{\scriptsize Greedy tree in \textcolor{blue}{blue} (cost 13).}
+\end{column}
+\begin{column}{0.52\textwidth}
+\small
+\colorbox{yellow!30}{\textbf{Brute force?}} \only<2->{Every tree has $n-1$ edges, but there are $n^{n-2}$ trees (Cayley): $10^8$ for 10 towns, $>10^{20}$ for 20 towns.}
+\end{column}
+\end{columns}
+
+\vfill
+\small
+\only<3>{%
+\begin{mygreenbox}[title=\text{Greedy (Kruskal's) algorithm: The ``optimistic government''}]
+Go through the lines from \textbf{cheapest to most expensive}. Build each one unless it would create a cycle (its towns are already connected).
+\vspace{.1cm}
+
+\textit{Example:} add $AB(1)$, $BC(2)$; skip $AC(3)$; add $CD(4)$; skip $BD(5)$; add $DE(6)$.
+\end{mygreenbox}}
+
+\only<4>{%
+\begin{mybluebox}[title=\text{Theorem (Lov\'asz Sec 9.1)}]
+The greedy tree $F$ has the minimum total cost among all spanning trees.
+\end{mybluebox}
+%\colorbox{blue!30}{\textbf{Proof idea.}} Take any other tree $G$; let $e$ be the first greedy edge not in $G$. Then $G+e$ has a cycle with some edge $f\notin F$, and $H=G+e-f$ is a tree. Greedy would have picked $f$ first if it were cheaper, so $H$ costs no more than $G$ and shares more edges with $F$. Repeat until reaching $F$.
+}
+
+\only<5>{%
+\begin{myredbox}[title=\text{Caveat: Greedy got lucky here}]
+Change the task slightly: find the \textbf{cheapest cycle through all towns} (the Traveling Salesman Problem). The same greedy idea can give a cycle that is much worse than optimal.
+\end{myredbox}}
+
+\end{frame}
+
+
+\begin{frame}[t]{Application: Which ports on a computer are open?}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.54\textwidth}
+\textbf{Data.} 3.4 billion internet addresses. For each, which of the 30 most common ports are open?
+
+\medskip
+\onslide<2->{
+\textbf{Problem.} To store the full joint distribution $P(X_1,\dots,X_{30})$, where $X_i \in \{\text{open},\text{closed}\}$, we need $2^{30}-1 \approx 1$ billion numbers.
+}
+
+\medskip
+\onslide<3->{
+\textbf{Idea.} Approximate it with a \alert{tree}: one conditional per edge.
+\[
+P(X) \approx P(X_{80})\,P(X_{443}\mid X_{80})\,P(X_{21}\mid X_{80})\cdots
+\]
+Only $1 + 2\cdot 29 = 59$ numbers!
+}
+
+\medskip
+\onslide<4->{
+\textbf{Which tree?} Weight each edge by how much knowing one port tells you about the other. Then take the \alert{maximum-weight spanning tree}. This tree makes the data most likely (Chow \& Liu, 1968).
+}
+
+\end{column}
+\begin{column}{0.42\textwidth}
+\onslide<3->{
+\centering
+\begin{tikzpicture}[scale=0.75, every node/.style={circle, draw, fill=blue!15, inner sep=1pt, minimum size=0.62cm, font=\tiny}]
+  \node (80)  at (0,0)       {80};
+  \node (443) at (-1.3,1.0)  {443};
+  \node (53)  at (-1.5,-0.3) {53};
+  \node (3306) at (-1.0,-1.4){3306};
+  \node (22)  at (0.3,-1.5)  {22};
+  \node (23)  at (0.3,-2.7)  {23};
+  \node (21)  at (1.3,0.4)   {21};
+  \node (110) at (2.5,0.4)   {110};
+  \node (25)  at (2.0,1.6)   {25};
+  \node (587) at (3.3,1.4)   {587};
+  \node (143) at (3.0,-0.8)  {143};
+  \node (993) at (2.3,-1.9)  {993};
+  \node (995) at (3.3,-2.7)  {995};
+  \draw (80)--(443) (80)--(53) (80)--(3306) (80)--(22) (22)--(23) (80)--(21)
+        (21)--(110) (110)--(25) (110)--(587) (110)--(143) (143)--(993) (993)--(995);
+\end{tikzpicture}
+
+{\scriptsize Part of the tree learned from the data.}
+}
+
+\medskip
+\onslide<5->{
+\scriptsize
+\begin{tabular}{@{}lcc@{}}
+ & \multicolumn{2}{c}{$P(\text{open}\mid$ port 80 is \dots$)$}\\
+ & open & closed \\ \hline
+443 (https) & .42 & .005 \\
+21 (ftp)    & .17 & .002 \\
+\end{tabular}
+}
+\end{column}
+\end{columns}
+
+\vfill 
+\onslide<6->{\colorbox{yellow!30}{\textbf{Poll.}} What is this useful for in practice?} \onslide<7->{One answer: Anomaly detection.  Can use the tree likelihood to flag strange port configurations, such as honeypots, misconfigured or compromised hosts, and deceptive services.
+}
+
+\end{frame}
+
+
+
+\begin{frame}[standout]
+\href{https://docs.google.com/document/d/1qcXXP6EtvsSgW4hyFS0hHPNYCF5lK4XlG0B-YvVEkVU/edit?tab=t.0}{\color{blue!30}{\underline{Project Setup}}}
+\end{frame}
+
+
+
+\end{document}
