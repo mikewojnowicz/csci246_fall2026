@@ -1,0 +1,135 @@
+\documentclass[10pt]{beamer}
+
+%%%
+% PREAMBLE FOR THIS DOC 
+%%%
+%https://tex.stackexchange.com/questions/68821/is-it-possible-to-create-a-latex-preamble-header
+\usepackage{/Users/miw267/Repos/latex_preamble/beamer_preamble}
+
+
+\usepackage[normalem]{ulem} % for strikeout (\sout)
+
+
+%%%
+% DOCUMENT
+%%%
+
+\begin{document}
+
+
+
+
+
+\title{12/02/2026: Project Preparation}
+\author{CSCI 246: Discrete Structures}
+%\date{Textbook reference: Lov\'asz  8.1-8.4, 9.1}
+
+\begin{frame}
+    \titlepage 
+\end{frame}
+
+
+\begin{frame}
+%\small
+%\begin{mygreenbox}[title=Extra Credit Quiz Pickup]
+%Quizzes are in the front of the room, grouped into four bins (A-G, H-L, M-R, S-Z) by last name. The quizzes are upside down with your last name on the back. Come find yours before, during, or after class. Only turn the quiz over if it's yours.
+%\end{mygreenbox} 
+%\vfill 
+%\begin{myredbox}[title=Announcements]
+%
+%\end{myredbox}
+%\vfill 
+\begin{myyellowbox}[title=Today's Agenda]
+\begin{itemize}
+\item ($\approx$ 5 mins) A note about Kruskal's Algorithm
+\item ($\approx$ 15 mins) Course Feedback
+\item ($\approx$ 30 mins) Project Preparation
+\end{itemize}
+
+\end{myyellowbox}
+%\vfill 
+
+\end{frame}
+
+\begin{frame}[t]{Finding the best tree (Lov\'asz Sec 9.1)}
+
+\colorbox{red!30}{\textbf{Question.}} Connect $n$ towns by phone lines, where each possible line has a cost. Which \textbf{spanning tree} is cheapest?
+
+\begin{columns}[T]
+\begin{column}{0.45\textwidth}
+\centering
+\scalebox{0.72}{
+\begin{tikzpicture}[
+  vtx/.style={circle, draw, line width=0.8pt, fill=white, inner sep=1pt, minimum size=0.5cm},
+  w/.style={fill=white, text=black, inner sep=1pt, font=\footnotesize},
+  every edge/.style={draw, line width=0.8pt, gray},
+  tree/.style={draw, line width=2pt, blue}]
+  \node[vtx] (A) at (0,1.2)   {$A$};
+  \node[vtx] (B) at (1.6,2.2) {$B$};
+  \node[vtx] (C) at (1.6,0.2) {$C$};
+  \node[vtx] (D) at (3.2,1.2) {$D$};
+  \node[vtx] (E) at (4.6,0.2) {$E$};
+  \path (A) edge node[w]{3} (C)
+        (B) edge node[w]{5} (D)
+        (C) edge node[w]{7} (E);
+  \path (A) edge[tree] node[w]{1} (B)
+        (B) edge[tree] node[w]{2} (C)
+        (C) edge[tree] node[w]{4} (D)
+        (D) edge[tree] node[w]{6} (E);
+\end{tikzpicture}
+}
+
+{\scriptsize Greedy tree in \textcolor{blue}{blue} (cost 13).}
+\end{column}
+\begin{column}{0.52\textwidth}
+\small
+\colorbox{yellow!30}{\textbf{Brute force?}} \only<2->{Every tree has $n-1$ edges, but there are $n^{n-2}$ trees (Cayley): $10^8$ for 10 towns, $>10^{20}$ for 20 towns.}
+\end{column}
+\end{columns}
+
+\vfill
+\small
+\only<1>{%
+\begin{mygreenbox}[title=\text{Greedy (Kruskal's) algorithm: The ``optimistic government''}]
+Go through the lines from \textbf{cheapest to most expensive}. Build each one unless it would create a cycle (its towns are already connected).
+\vspace{.1cm}
+
+\textit{Example:} add $AB(1)$, $BC(2)$; skip $AC(3)$; add $CD(4)$; skip $BD(5)$; add $DE(6)$.
+\end{mygreenbox}}
+
+
+\only<2>{%
+\scriptsize 
+\colorbox{blue!30}{\textbf{Remark.}} Kruskal's algorithm sorts all edges globally and merges components. Another algorithm, \textbf{Prim's algorithm}, starts at one vertex and grows a single connected tree by picking the cheapest edge leaving the current tree.}  \only<3>{Krukal's is better for sparse trees; Prim's for dense trees.}
+
+
+\end{frame}
+
+
+\begin{frame}[standout]
+Course feedback
+\end{frame}
+
+
+\begin{frame}{Project Setup}
+
+\begin{center}
+\href{https://docs.google.com/document/d/1qcXXP6EtvsSgW4hyFS0hHPNYCF5lK4XlG0B-YvVEkVU/edit?tab=t.0}{\color{blue!30}{\large \underline{Project Setup Document}}}
+\end{center}
+
+\vfill 
+
+\begin{myredbox}[title=Notes]
+\begin{itemize}
+\item Structure: It's flexible.  You don't \textbf{need} to use the whiteboard.  See grading criteria.
+\item Today's tasks: (1) Finalize groups. (2) Finalize presentation date. (3) Discuss topic.  
+\end{itemize}
+
+\end{myredbox}
+
+
+\end{frame}
+
+
+
+\end{document}
