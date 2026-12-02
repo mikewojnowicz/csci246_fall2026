@@ -199,7 +199,7 @@ The picture below shows five graphs, (a) through (e).  Which are trees? How do y
 
 \vfill
 \small
-\only<1-2>{%
+\only<1>{%
 \begin{mygreenbox}[title=\text{Extended Pr\"ufer code}]
 Repeatedly delete the \textbf{smallest-labeled leaf} ($\neq 0$); write it on top and its neighbor below.
 \vspace{-.2cm}
@@ -213,16 +213,24 @@ The \textbf{Pr\"ufer code} is the bottom row without the final $0$: \ $(6,0,2,6,
 \end{mygreenbox}}
 
 
+
+
+\only<2-3>{%
+\begin{mybluebox}[title=\text{Key lemma (Lemma 8.4.1, Lov\'asz)}]
+The bottom row determines the top row. \\
+
+\scriptsize{Each top entry is the \textbf{smallest label} that appears neither earlier in the top row (already deleted) nor in the bottom row at or after that position (still a parent, so not a leaf).}
+\end{mybluebox}
+}
+\vspace{.1cm}
+
 \only<2>{%
-\colorbox{red!30}{\textbf{Exercise.}} Reconstruct the tree from its Pr\"ufer code. 
+\colorbox{red!30}{\textbf{Exercise.}} Reconstruct the tree from its Pr\"ufer code.: $(6,0,2,6,2,9,9,2)$
 }
 
 \only<3>{%
-\begin{mybluebox}[title=\text{Key lemma (Lemma 8.4.1, Lov\'asz)}]
-The bottom row determines the top row. Each top entry is the \textbf{smallest label} that appears neither earlier in the top row (already deleted) nor in the bottom row at or after that position (still a parent, so not a leaf).
-\end{mybluebox}
-\vspace{.1cm}
-\colorbox{blue!30}{\textbf{Consequence.}} \emph{Every} sequence in $\{0,\dots,n-1\}^{n-2}$ is the Pr\"ufer code of exactly one tree. So there are exactly $n^{n-2}$ labeled trees (Cayley's Theorem).}
+\colorbox{blue!30}{\textbf{Consequence.}} \emph{Every} sequence in $\{0,\dots,n-1\}^{n-2}$ is the Pr\"ufer code of exactly one tree. So there are exactly $n^{n-2}$ labeled trees (Cayley's Theorem).
+}
 
 \only<4-6>{%
 \begin{myredbox}[title=\text{Application: Generating a random tree}]
@@ -272,7 +280,7 @@ How do we pick a labeled tree on $n$ nodes \textbf{uniformly at random}? \only<5
 
 \vfill
 \small
-\only<3>{%
+\only<3-4>{%
 \begin{mygreenbox}[title=\text{Greedy (Kruskal's) algorithm: The ``optimistic government''}]
 Go through the lines from \textbf{cheapest to most expensive}. Build each one unless it would create a cycle (its towns are already connected).
 \vspace{.1cm}
@@ -280,14 +288,21 @@ Go through the lines from \textbf{cheapest to most expensive}. Build each one un
 \textit{Example:} add $AB(1)$, $BC(2)$; skip $AC(3)$; add $CD(4)$; skip $BD(5)$; add $DE(6)$.
 \end{mygreenbox}}
 
+
 \only<4>{%
+\scriptsize 
+\colorbox{blue!30}{\textbf{Remark.}} Kruskal's algorithm sorts all edges globally and merges components. Another algorithm, \textbf{Prim's algorithm}, starts at one vertex and grows a single connected tree by picking the cheapest edge leaving the current tree.  Krukal's is better for sparse trees; Prim's for dense trees.
+}
+
+
+\only<5>{%
 \begin{mybluebox}[title=\text{Theorem (Lov\'asz Sec 9.1)}]
 The greedy tree $F$ has the minimum total cost among all spanning trees.
 \end{mybluebox}
 %\colorbox{blue!30}{\textbf{Proof idea.}} Take any other tree $G$; let $e$ be the first greedy edge not in $G$. Then $G+e$ has a cycle with some edge $f\notin F$, and $H=G+e-f$ is a tree. Greedy would have picked $f$ first if it were cheaper, so $H$ costs no more than $G$ and shares more edges with $F$. Repeat until reaching $F$.
 }
 
-\only<5>{%
+\only<6>{%
 \begin{myredbox}[title=\text{Caveat: Greedy got lucky here}]
 Change the task slightly: find the \textbf{cheapest cycle through all towns} (the Traveling Salesman Problem). The same greedy idea can give a cycle that is much worse than optimal.
 \end{myredbox}}
